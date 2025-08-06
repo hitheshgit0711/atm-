@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ATM Simulation Code Analysis</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 40px;
+      background-color: #f9f9f9;
+      color: #222;
+    }
+
+    h1 {
+      color: #0056b3;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+      border-bottom: 2px solid #ccc;
+      padding-bottom: 5px;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    pre {
+      background-color: #eee;
+      padding: 15px;
+      border-left: 5px solid #007BFF;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    code {
+      background-color: #e0e0e0;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    ul {
+      margin-left: 20px;
+    }
+
+    button {
+      background-color: #007BFF;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 10px 0;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #codeBlock {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>ATM Simulation in C - Code Analysis</h1>
+
+  <button onclick="toggleCode()">Show/Hide Full C Code</button>
+
+  <div id="codeBlock">
+    <pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int enteredPin, withdraw, deposit, receipt;
+    int balance = 50000;
+
+    printf("Welcome to IOB Bank\n");
+
+    printf("Please enter your 4-digit PIN: ");
+    scanf("%d", &enteredPin);
+
+    if (enteredPin &lt; 1000 || enteredPin &gt; 9999) {
+        printf("Invalid PIN. Only 4-digit numbers are allowed.\n");
+        return 0;
+    }
+
+    int choice;
+    printf("\n1. Withdraw Money\n2. Check Balance\n3. Deposit Money\n4. Exit\n");  
+    printf("Enter your choice: ");
+    scanf("%d", &choice);
+
+    switch (choice) {
+        case 1:
+            printf("Enter the amount to withdraw: ");
+            scanf("%d", &withdraw);
+            if (withdraw &gt; balance) {
+                printf("Insufficient balance.\n");
+            } else {
+                balance -= withdraw;
+                printf("Withdrawal successful. Remaining balance: ₹ %d\n", balance);
+                printf("Do you want a receipt? (1. Yes / 2. No): ");
+                scanf("%d", &receipt);
+                if (receipt == 1) {
+                    printf("Collect the receipt.\n");
+                } else if (receipt == 2) {
+                    printf("You chose not to collect the receipt.\n");
+                } else {
+                    printf("Invalid input for receipt option.\n");
+                }
+            }
+            break;
+        case 2:
+            printf("Your current balance is: ₹ %d\n", balance);
+            printf("Do you want a receipt? (1. Yes / 2. No): ");
+            scanf("%d", &receipt);
+            if (receipt == 1) {
+                printf("Collect the receipt.\n");
+            } else if (receipt == 2) {
+                printf("You chose not to collect the receipt.\n");
+            } else {
+                printf("Invalid input for receipt option.\n");
+            }
+            break;
+        case 3:
+            printf("Enter the amount to deposit: ");
+            scanf("%d", &deposit);
+            balance += deposit;
+            printf("Deposit successful. New balance: ₹ %d\n", balance);
+            printf("Do you want a receipt? (1. Yes / 2. No): ");
+            scanf("%d", &receipt);
+            if (receipt == 1) {
+                printf("Collect the receipt.\n");
+            } else if (receipt == 2) {
+                printf("You chose not to collect the receipt.\n");
+            } else {
+                printf("Invalid input for receipt option.\n");
+            }
+            break;
+        case 4:
+            printf("Exit..!! its by HITHESH \n");
+            return 0;
+        default:
+            printf("Invalid choice.\n");
+    }
+
+    return 0;
+}
+    </pre>
+  </div>
+
+  <div class="section">
+    <h2>🔍 Overview</h2>
+    <p>This C program simulates an ATM machine where a user can:
+      <ul>
+        <li>Enter a 4-digit PIN</li>
+        <li>Withdraw money</li>
+        <li>Check balance</li>
+        <li>Deposit money</li>
+        <li>Exit the system</li>
+      </ul>
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>🔐 PIN Validation</h2>
+    <p>Ensures the entered PIN is exactly 4 digits using this logic:</p>
+    <pre>if (enteredPin &lt; 1000 || enteredPin &gt; 9999)</pre>
+  </div>
+
+  <div class="section">
+    <h2>📋 Menu Options</h2>
+    <p>The following choices are provided:</p>
+    <ul>
+      <li><strong>1:</strong> Withdraw Money</li>
+      <li><strong>2:</strong> Check Balance</li>
+      <li><strong>3:</strong> Deposit Money</li>
+      <li><strong>4:</strong> Exit</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>💸 Withdraw Function</h2>
+    <p>Checks if balance is sufficient before allowing withdrawal. If successful, asks for receipt.</p>
+  </div>
+
+  <div class="section">
+    <h2>💰 Deposit Function</h2>
+    <p>Deposits the entered amount to balance and confirms. Receipt option is also provided.</p>
+  </div>
+
+  <div class="section">
+    <h2>📊 Balance Check</h2>
+    <p>Simply shows current balance and offers receipt option.</p>
+  </div>
+
+  <div class="section">
+    <h2>🧾 Receipt Option</h2>
+    <p>Used after each action (withdraw, deposit, check) with input options:
+    <code>1 = Yes</code>, <code>2 = No</code></p>
+  </div>
+
+  <div class="section">
+    <h2>🚪 Exit Option</h2>
+    <p>Prints exit message and stops the program.</p>
+  </div>
+
+  <div class="section">
+    <h2>❌ Default Case</h2>
+    <p>If user enters a number other than 1–4, shows an "Invalid choice" message.</p>
+  </div>
+
+  <div class="section">
+    <h2>✅ Summary</h2>
+    <ul>
+      <li>Great beginner-level project</li>
+      <li>No file/database — balance resets each run</li>
+      <li>Good structure using <code>switch-case</code></li>
+    </ul>
+  </div>
+
+  <script>
+    function toggleCode() {
+      const codeBlock = document.getElementById("codeBlock");
+      if (codeBlock.style.display === "none") {
+        codeBlock.style.display = "block";
+      } else {
+        codeBlock.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
